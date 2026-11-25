@@ -1,0 +1,972 @@
+{
+  "info": {
+    "_postman_id": "bb94f440-1789-4362-9cd2-c3a407a6bbc7",
+    "name": "My Collection",
+    "description": "### Welcome to Postman! This is your first collection.\n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests  \n• Test your API in real-world scenarios  \n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59434850",
+    "_collection_link": "https://go.postman.co/collection/59434850-bb94f440-1789-4362-9cd2-c3a407a6bbc7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Power_Save",
+      "item": [
+        {
+          "name": "Auth",
+          "item": [
+            {
+              "name": "Register",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n     \"username\": \"{{registerUsername}}\",\r\n     \"phoneNumber\": \"{{registerPhoneNumber}}\",\r\n     \"password\": \"{{registerPassword}}\",\r\n     \"confirmPassword\": \"{{registerPassword}}\",\r\n     \"consentToAccountCreationAndDataCollection\": true,\r\n     \"consentToProductImprovementDataUsage\": true,\r\n     \"consentDocumentVersion\": \"v1.0\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/auth/register",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Verify-Phone",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"identifier\": \"{{registerUsername}}\",\r\n  \"otpCode\": \"{{otpCode}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/auth/verify-phone",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "verify-phone"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Resend-Otp",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"identifier\": \"{{registerUsername}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/auth/resend-otp",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "resend-otp"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Login",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const body = pm.response.json();\r",
+                      "\r",
+                      "if (pm.response.code === 200 && body.data?.accessToken) {\r",
+                      "    pm.collectionVariables.set(\"accessToken\", body.data.accessToken);\r",
+                      "}"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"identifier\": \"{{loginIdentifier}}\",\r\n  \"password\": \"{{loginPassword}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/auth/login",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Dev OTP",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/auth/dev-otp?phoneNumber={{registerPhoneNumber}}",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "dev-otp"
+                  ],
+                  "query": [
+                    {
+                      "key": "phoneNumber",
+                      "value": "{{registerPhoneNumber}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Current User",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/auth/me",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Appliances",
+          "item": [
+            {
+              "name": "Appliance Categories",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/appliances/categories",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "appliances",
+                    "categories"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Appliance Catalog",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/appliances/by-category/1f5ef4e3-eae4-43d8-9a5e-abc0d8af380e",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "appliances",
+                    "by-category",
+                    "1f5ef4e3-eae4-43d8-9a5e-abc0d8af380e"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "My Appliances",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/appliances/my-appliances",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "appliances",
+                    "my-appliances"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Model Sensitive Appliances",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/appliances/model-sensitive",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "appliances",
+                    "model-sensitive"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Appliance Models",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/appliances/models/da68dac4-661c-4dec-b748-0dfc2538ea2b",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "appliances",
+                    "models",
+                    "da68dac4-661c-4dec-b748-0dfc2538ea2b"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Custom Appliance",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/appliances/{{userApplianceId}}",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "appliances",
+                    "{{userApplianceId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Search Appliance Models",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/appliances/models/search?catalogld=da68dac4-661c-4dec-b748-0dfc2538ea2b&q=Carrier",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "appliances",
+                    "models",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "key": "catalogld",
+                      "value": "da68dac4-661c-4dec-b748-0dfc2538ea2b",
+                      "type": "text"
+                    },
+                    {
+                      "key": "q",
+                      "value": "Carrier",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Appliance Selections",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"selections\": [\r\n    {\r\n      \"applianceCatalogId\": \"da68dac4-661c-4dec-b748-0dfc2538ea2b\",\r\n      \"quantity\": 2,\r\n      \"roomLocation\": \"غرفة النوم\"\r\n    }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/appliances/selections",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "appliances",
+                    "selections"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Add Custom Appliance",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"applianceCatalogId\": null,\r\n  \"customName\": \"مضخة اختبار customWattage\",\r\n  \"quantity\": 1,\r\n  \"customWattage\": 750,\r\n  \"roomLocation\": \"الحديقة\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/appliances/custom",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "appliances",
+                    "custom"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Save Model Selections",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"modelSelections\": [\r\n    {\r\n      \"userApplianceId\": \"{{userApplianceId}}\",\r\n      \"applianceModelId\": \"{{applianceModelId}}\",\r\n      \"isModelUnknown\": false,\r\n      \"isModelSkipped\": false,\r\n      \"customWattage\": null\r\n    }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/appliances/models/selections",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "appliances",
+                    "models",
+                    "selections"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "key": "token",
+                "value": "{{accessToken}}",
+                "type": "string"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  ""
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "خصص تجربتك",
+          "item": [
+            {
+              "name": "Personalization Status",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/personalization/status",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "personalization",
+                    "status"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Saved Answers",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/personalization/saved-answers",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "personalization",
+                    "saved-answers"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Save Household",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"householdSize\": 3,\r\n  \"homeType\": 1,\r\n  \"homeArea\": 2,\r\n  \"numberOfRooms\": 4,\r\n  \"daytimePresence\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/personalization/household",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "personalization",
+                    "household"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Save Meter",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"meterType\": 1,\r\n  \"billPaymentDay\": 15,\r\n  \"consumptionStartDate\": \"2026-11-01T00:00:00Z\",\r\n  \"monthlyBillAmount\": 450,\r\n  \"monthlyCardBudget\": null\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/personalization/meter",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "personalization",
+                    "meter"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Save Saving Target",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"savingPercentage\": 10\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/personalization/saving-target",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "personalization",
+                    "saving-target"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Complete Personalization",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/personalization/complete",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "personalization",
+                    "complete"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Skip Stage",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"stage\":1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/personalization/skip-stage",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "personalization",
+                    "skip-stage"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Resume Personalization",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/personalization/resume",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "personalization",
+                    "resume"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Household",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/personalization/household",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "personalization",
+                    "household"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Lifestyle",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/personalization/lifestyle",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "personalization",
+                    "lifestyle"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Meter",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/personalization/meter",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "personalization",
+                    "meter"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Saving Target",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/personalization/saving-target",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "personalization",
+                    "saving-target"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Save Lifestyle",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"dailyRoutine\": \"work_from_home\",\r\n  \"homeTimeSlots\": [\"morning\", \"evening\", \"night\"],\r\n  \"wakeUpTime\": \"07:30:00\",\r\n  \"bedTime\": \"23:30:00\",\r\n  \"weekendRoutine\": \"mostly_home\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://powersave.runasp.net/api/personalization/lifestyle",
+                  "protocol": "https",
+                  "host": [
+                    "powersave",
+                    "runasp",
+                    "net"
+                  ],
+                  "path": [
+                    "api",
+                    "personalization",
+                    "lifestyle"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "key": "token",
+                "value": "{{accessToken}}",
+                "type": "string"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  ""
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "registerUsername",
+      "value": ""
+    },
+    {
+      "key": "registerPhoneNumber",
+      "value": ""
+    },
+    {
+      "key": "registerPassword",
+      "value": ""
+    },
+    {
+      "key": "loginIdentifier",
+      "value": ""
+    },
+    {
+      "key": "loginPassword",
+      "value": ""
+    },
+    {
+      "key": "otpCode",
+      "value": ""
+    },
+    {
+      "key": "userApplianceld",
+      "value": ""
+    },
+    {
+      "key": "applianceModelld",
+      "value": ""
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    }
+  ]
+}
